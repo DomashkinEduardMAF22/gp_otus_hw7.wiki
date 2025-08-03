@@ -13,6 +13,8 @@ parts,
 part_supps,
 part_versions.
 
+**СНЕЖИНКА**
+
 Снежинка - запрос1
 <img width="952" height="727" alt="image" src="https://github.com/user-attachments/assets/e2cd28ba-cebc-4276-9f0b-6003c1177d78" />
 
@@ -26,8 +28,19 @@ part_versions.
 
 
 
+Снежинка - запрос4
+<img width="1079" height="646" alt="image" src="https://github.com/user-attachments/assets/aa74b856-46eb-4112-b4e6-da2ed87bd68f" />
 
 
+Снежинка -запрос 5
+<img width="1075" height="813" alt="image" src="https://github.com/user-attachments/assets/c0a1b9a1-8a43-406e-823e-7e69e11253c3" />
 
-
-
+**Исправление ошибки в скрипте**
+`-- truncate Hub_LineItem;`
+    `insert into Hub_LineItem (LineItem_HashKey, LineItemID, LoadDate, RecordSource)`
+    `select md5(row(L_ORDERKEY, L_LINENUMBER) ::text),`
+        `-- md5(row(L_ORDERKEY, L_PARTKEY, L_SUPPKEY, L_LINENUMBER) ::text),`
+        `L_LINENUMBER,`
+        `now(),`
+        `'source_hw'`
+    `from lineitem;`
